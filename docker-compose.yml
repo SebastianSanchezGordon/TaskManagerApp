@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile # Refers to your custom Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: SEBAS_COMPOSE_HOST
+      DB_USER: SEBAS_COMP_USER
+      DB_PASSWORD: SEBAS_COMP_PASS
+      DB_NAME: SEBAS_COMP_PASS
+  db:
+    image: postgres:latest
+    container_name: my_postgres_db
+    environment:
+      POSTGRES_USER: SEBAS_COMP_USER
+      POSTGRES_PASSWORD: mySEBAS_COMP_PASSpassword
+      POSTGRES_DB: SEBAS_COMP_PASS
+    ports:
+      - "5432:5432" # Expose PostgreSQL port
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Persistent data storage
+volumes:
+  postgres_data:
+ 
