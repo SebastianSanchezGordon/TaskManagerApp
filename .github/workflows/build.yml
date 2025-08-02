@@ -13,10 +13,8 @@ jobs:
           node-version: '22.x'
       - name: Instalar dependencias
         run: |
-          cd calculadora
           npm install
       - name: Compilar
         run: |
-          cd calculadora
           npm run build
  
